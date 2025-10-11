@@ -56,10 +56,20 @@ sequenceDiagram
 > 🧨 Before you click the "Assessment Complete" button on the Learning Platform, add your answers below for each question and make a commit. It is your option to request a face-to-face meeting with a coach for a vocabulary review.
 
 1. Should transient state be represented in a database diagram? Why, or why not?
-   > Your answer here
-2. In the **FoodTruck** module, you are **await**ing the invocataion of all of the component functions _(e.g. sales, veggie options, etc.)_. Why must you use the `await` keyword there? Explain what happens if you remove it.
-   > Your answer here
+
+Transient State should not be represented in the database diagram because it is only a temporary placeholder for data that will eventually be represented by a different a table when it becomes permanent state. For this project, the temporary state data will become "purchases" which already has a table. The "transientState" object is also not part of the database.json file and only exists locally in the transientState module.
+
+
+2. In the **FoodTruck** module, you are **await**ing the invocation of all of the component functions _(e.g. sales, veggie options, etc.)_. Why must you use the `await` keyword there? Explain what happens if you remove it.
+
+The "await" keyword is necessary because FoodTruck() and the component functions are all asynchronous functions - they need to fetch data from the json server before they can run. If the await keyword is removed, the code will try to run before it has received the data it needs and will return "[object Promise]" instead of the HTML it was supposed to generate.
+
+
 3. When the user is making choices by selecting radio buttons, explain how that data is retained so that the **Purchase Combo** button works correctly.
-   > Your answer here
+
+The data is retained from these selections by first creating an object called "transientState." Three functions (setEntreeId, setSideId, and setVeggieId) are created to update the id property for each key based on the user selections. "Change" event listeners are created to then call each of these functions by "listening" for radio button selections. If the html state for "name" on a radio button is a match, the corresponding function will be called and update the transientState object replacing the "id" with the radio button's "value." 
+
+
 4. You used the `map()` array method in the self assessment _(at least, you should have since it is a learning objective)_. Explain why that function is helpful as a replacement for a `for..of` loop.
-   > Your answer here
+
+The .map() method is a useful replacement for a for..of loop because it creates a new array from the original automatically when it is invoked. Each item in the original array is modified and stored in the new array without changing the original. If you wanted to do this using a for..of loop, a new array would need to be defined to store the modified data, the modified data would need to be pushed into the new array, and then the new array would need to be returned. Using the .map() method does this all in one step. The .map() method can also be chained with other methods like .join () and .filter() which can accomplish the same thing as multiple nested for..of loops with a lot less code. 
